@@ -1,0 +1,15 @@
+{
+  "name": "fieldcheck",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "node server.js",
+    "evaluate": "node scripts/evaluate.js",
+    "browser": "node tests/browser.cjs"
+  }
+}
