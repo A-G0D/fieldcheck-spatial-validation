@@ -143,3 +143,16 @@ test("NOAA replay, expected metrics and complete CSV export", () => {
   assert.equal(r.blocked.scores.gp.intervals[90].hits, 74);
   assert.equal(predictionsCsv(r).trim().split("\n").length, 3601);
 });
+
+test("a constant decimal field gives exact zero-width hits for every model", () => {
+  const flat = csv.replace(/,[0-9.]+$/gm, ",7.8");
+  const result = evaluate(flat);
+  for (const split of [result.blocked, result.random])
+    for (const s of Object.values(split.scores)) {
+      assert.equal(s.rmse, 0);
+      for (const interval of Object.values(s.intervals)) {
+        assert.equal(interval.width, 0);
+        assert.equal(interval.hits, 75);
+      }
+    }
+});

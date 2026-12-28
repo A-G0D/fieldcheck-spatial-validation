@@ -153,7 +153,10 @@ function localPlane(p, near) {
 
 export function fit(train) {
   const gp = gaussian(train);
-  const avg = mean(train.map((q) => q.value));
+  // Preserve exact constant fields. A rounding residual can otherwise turn a
+  // zero-width interval into an apparent miss.
+  const flat = train.every((q) => q.value === train[0].value);
+  const avg = flat ? train[0].value : mean(train.map((q) => q.value));
   return {
     params: gp.params,
     predict(p) {
@@ -173,8 +176,8 @@ export function fit(train) {
         sd,
         predictions: {
           gp: estimate,
-          local: localPlane(p, near),
-          idw,
+          local: flat ? avg : localPlane(p, near),
+          idw: flat ? avg : idw,
           nearest: near[0].q.value,
           mean: avg,
         },

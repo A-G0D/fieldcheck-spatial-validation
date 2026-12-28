@@ -718,3 +718,10 @@ a {
 .zoom button:disabled {
   cursor: default;
 }
+@media (max-width: 450px) {
+  .zoom {
+    top: auto;
+    bottom: 59px;
+    right: 9px;
+  }
+}
